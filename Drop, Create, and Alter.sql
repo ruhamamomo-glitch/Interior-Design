@@ -1,3 +1,4 @@
+
 /* ============================================================ */
 /*   Database name:  Interior Design database                 */
 /*   DBMS name:      Microsoft SQL Server                       */
@@ -277,6 +278,7 @@ go
 create table SupplyDelivery
 (
 	DeliveryID uniqueidentifier not null,
+	SupplierID uniqueidentifier not null,
 	ProjectID uniqueidentifier not null,
 	EstimatedDistance decimal(10,2) not null,
 	EstimatedDiliveryDays int not null,
@@ -351,13 +353,13 @@ go
 /* TABLE ALTER Room */
 /* ===================================== */
 alter table Room
-	add constraint FK_Room_Project foreign key (ProjectID)
+	add constraint FK_ROOM_Project foreign key (ProjectID)
 		references Project (ProjectID)
 go
 
 alter table Room
-	add constraint FK_Room_LookUp_RoomType foreign key (RoomTypeID)
-		references RoomType (RoomTypeID)
+	add constraint FK_ROOM_LookUp_RoomType foreign key (RoomTypeID)
+		references LookUp_RoomType (RoomTypeID)
 go
 
 
@@ -418,7 +420,7 @@ go
 
 alter table Project
 	add constraint FK_PROJECT_LookUp_ProjectStatus foreign key (StatusID)
-		references LookUp_PeojectStatus (StatusID)
+		references LookUp_ProjectStatus (StatusID)
 go
 
 alter table Project
