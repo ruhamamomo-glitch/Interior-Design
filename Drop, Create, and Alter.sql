@@ -1,4 +1,3 @@
-
 /* ============================================================ */
 /*   Database name:  Interior Design database                 */
 /*   DBMS name:      Microsoft SQL Server                       */
@@ -243,6 +242,7 @@ create table DetailedBudget
 (
 	BudgetID uniqueidentifier not null,
 	ProjectID uniqueidentifier not null,
+	Caregory varchar(50) not null,
 	EstimatedAmount decimal(10,2) not null,
 	ActualAmount decimal(10,2) not null,
 	Notes varchar(255) null,
@@ -341,7 +341,7 @@ create table Join_MaterialDecorItem
 (
 	MaterialID uniqueidentifier not null,
 	DecorItemID uniqueidentifier not null,
-	Quantity integer not null,
+	MaterialPercentage  decimal(5,2)  not null,
 	constraint PK_MATERIAL_DECOR_ITEM primary key (MaterialID, DecorItemID)
 )
 go
