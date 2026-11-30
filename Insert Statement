@@ -37,10 +37,7 @@ VALUES
     (NEWID(),'Abigail','Lynn','Bell','2155551019','abigail.bell@example.com','119 Market Street','Philadelphia','PA','19119'),
     (NEWID(),'Henry','Paul','Gray','2155551020','henry.gray@example.com','120 Market Street','Philadelphia','PA','19120');
 
-INSERT INTO Client
-    (ClientID, FirstName, MiddleName, LastName, Phone, Email, Address, City, State, ZipCode)
-VALUES
-    (NEWID(),'Test','Error','Client','2155559999','test.error@example.com','999 Test Street','Philadelphia','PA', '19101');
+
 
 
 
@@ -74,10 +71,7 @@ VALUES
     (NEWID(),'Victoria','Marie','Barnes','2675552019','victoria.barnes@designexample.com','2015-10-01',11),
     (NEWID(),'Jacob','Thomas','Ross','2675552020','jacob.ross@designexample.com','2023-08-15',3);
 
-INSERT INTO Designer
-    (DesignerID, FirstName, MiddleName, LastName, Phone, Email, HireDate, Experience)
-VALUES
-    (NEWID(),'Test','Wrong','Type','2675559999','wrong.type@example.com','2026-01-01','5');
+
 
 
 
@@ -434,17 +428,6 @@ JOIN
 ) V(rn,InvoiceDate,Amount,PaymentStatus,DueDate)
 ON P.rn = V.rn;
 
-
-INSERT INTO Invoice
-    (InvoiceID, ProjectID, Date, Amount, PaymentStatus, DueDate)
-SELECT TOP 1
-    NEWID(),
-    ProjectID,
-    '2026-11-30',
-    1500.00,
-    'Pending',
-    '2026-12-31'
-FROM Project;
 
 
 /* ================================================================
