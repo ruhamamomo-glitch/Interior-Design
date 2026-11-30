@@ -673,17 +673,3 @@ UNION ALL SELECT 'Join_MaterialDecorItem', COUNT(*) FROM Join_MaterialDecorItem;
    END OF FINAL TASK 2 INSERT STATEMENTS
    ================================================================ */
 
-
-/* AI-GENERATED INSERT ATTEMPT */
-GO
-INSERT INTO DecorItem
-    (DecorItemID, SupplierID, DecorItemName, Category, Description, Color, Cost)
-SELECT TOP 1
-    NEWID(),
-    SupplierID,
-    'Corrected Decor Item',
-    'Furniture',
-    'Corrected decor item after removing the incorrect column.',
-    'Blue',
-    99.99
-FROM Supplier;
