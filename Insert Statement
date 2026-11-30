@@ -1,0 +1,689 @@
+/* ================================================================
+   TASK 2 - Final Insert DATA
+   Interior Design Management Database
+   20 rows for each table
+   SQL Server compatible
+   ================================================================ */
+
+
+/* ================================================================
+   CLIENT (20)
+   ================================================================ */
+DECLARE @Clients TABLE (ClientID UNIQUEIDENTIFIER);
+
+INSERT INTO Client
+    (ClientID, FirstName, MiddleName, LastName, Phone, Email,
+     Address, City, State, ZipCode)
+OUTPUT INSERTED.ClientID INTO @Clients
+VALUES
+    (NEWID(),'Emma','Rose','Carter','2155551001','emma.carter@example.com','101 Market Street','Philadelphia','PA','19101'),
+    (NEWID(),'Liam','James','Mitchell','2155551002','liam.mitchell@example.com','102 Market Street','Philadelphia','PA','19102'),
+    (NEWID(),'Olivia','Grace','Bennett','2155551003','olivia.bennett@example.com','103 Market Street','Philadelphia','PA','19103'),
+    (NEWID(),'Noah','Daniel','Collins','2155551004','noah.collins@example.com','104 Market Street','Philadelphia','PA','19104'),
+    (NEWID(),'Ava','Marie','Turner','2155551005','ava.turner@example.com','105 Market Street','Philadelphia','PA','19105'),
+    (NEWID(),'Ethan','Michael','Parker','2155551006','ethan.parker@example.com','106 Market Street','Philadelphia','PA','19106'),
+    (NEWID(),'Sophia','Anne','Reed','2155551007','sophia.reed@example.com','107 Market Street','Philadelphia','PA','19107'),
+    (NEWID(),'Mason','Lee','Morgan','2155551008','mason.morgan@example.com','108 Market Street','Philadelphia','PA','19108'),
+    (NEWID(),'Isabella','Claire','Brooks','2155551009','isabella.brooks@example.com','109 Market Street','Philadelphia','PA','19109'),
+    (NEWID(),'Lucas','Andrew','Hayes','2155551010','lucas.hayes@example.com','110 Market Street','Philadelphia','PA','19110'),
+    (NEWID(),'Mia','Nicole','Foster','2155551011','mia.foster@example.com','111 Market Street','Philadelphia','PA','19111'),
+    (NEWID(),'Jackson','Ryan','Ward','2155551012','jackson.ward@example.com','112 Market Street','Philadelphia','PA','19112'),
+    (NEWID(),'Amelia','Kate','Price','2155551013','amelia.price@example.com','113 Market Street','Philadelphia','PA','19113'),
+    (NEWID(),'Aiden','Thomas','Cooper','2155551014','aiden.cooper@example.com','114 Market Street','Philadelphia','PA','19114'),
+    (NEWID(),'Harper','Jane','Bailey','2155551015','harper.bailey@example.com','115 Market Street','Philadelphia','PA','19115'),
+    (NEWID(),'Logan','David','Rivera','2155551016','logan.rivera@example.com','116 Market Street','Philadelphia','PA','19116'),
+    (NEWID(),'Evelyn','Mae','Cook','2155551017','evelyn.cook@example.com','117 Market Street','Philadelphia','PA','19117'),
+    (NEWID(),'Sebastian','John','Murphy','2155551018','sebastian.murphy@example.com','118 Market Street','Philadelphia','PA','19118'),
+    (NEWID(),'Abigail','Lynn','Bell','2155551019','abigail.bell@example.com','119 Market Street','Philadelphia','PA','19119'),
+    (NEWID(),'Henry','Paul','Gray','2155551020','henry.gray@example.com','120 Market Street','Philadelphia','PA','19120');
+
+INSERT INTO Client
+    (ClientID, FirstName, MiddleName, LastName, Phone, Email, Address, City, State, ZipCode)
+VALUES
+    (NEWID(),'Test','Error','Client','2155559999','test.error@example.com','999 Test Street','Philadelphia','PA', '19101');
+
+
+
+/* ================================================================
+   DESIGNER (20)
+   ================================================================ */
+DECLARE @Designers TABLE (DesignerID UNIQUEIDENTIFIER);
+
+INSERT INTO Designer
+    (DesignerID, FirstName, MiddleName, LastName, Phone, Email, HireDate, Experience)
+OUTPUT INSERTED.DesignerID INTO @Designers
+VALUES
+    (NEWID(),'Avery','Jean','Wilson','2675552001','avery.wilson@designexample.com','2018-03-15',8),
+    (NEWID(),'Daniel','Scott','Evans','2675552002','daniel.evans@designexample.com','2019-01-10',7),
+    (NEWID(),'Chloe','Marie','Sullivan','2675552003','chloe.sullivan@designexample.com','2020-02-15',6),
+    (NEWID(),'Benjamin','Ray','Howard','2675552004','benjamin.howard@designexample.com','2017-01-05',9),
+    (NEWID(),'Ella','Rose','Peterson','2675552005','ella.peterson@designexample.com','2021-11-20',5),
+    (NEWID(),'Matthew','James','Wood','2675552006','matthew.wood@designexample.com','2016-04-01',10),
+    (NEWID(),'Grace','Lynn','Hughes','2675552007','grace.hughes@designexample.com','2022-08-10',4),
+    (NEWID(),'Samuel','Dean','Fisher','2675552008','samuel.fisher@designexample.com','2018-03-14',8),
+    (NEWID(),'Lily','Kate','Graham','2675552009','lily.graham@designexample.com','2020-05-20',6),
+    (NEWID(),'David','Paul','Russell','2675552010','david.russell@designexample.com','2015-06-01',11),
+    (NEWID(),'Nora','Mae','Coleman','2675552011','nora.coleman@designexample.com','2019-07-01',7),
+    (NEWID(),'Joseph','Lee','Jenkins','2675552012','joseph.jenkins@designexample.com','2017-06-30',9),
+    (NEWID(),'Zoe','Anne','Perry','2675552013','zoe.perry@designexample.com','2022-10-05',4),
+    (NEWID(),'Christopher','Ryan','Powell','2675552014','christopher.powell@designexample.com','2016-12-15',10),
+    (NEWID(),'Hannah','Claire','Long','2675552015','hannah.long@designexample.com','2020-09-01',6),
+    (NEWID(),'Andrew','Mark','Patterson','2675552016','andrew.patterson@designexample.com','2018-01-11',8),
+    (NEWID(),'Sofia','Jane','Butler','2675552017','sofia.butler@designexample.com','2021-02-08',5),
+    (NEWID(),'Nicholas','John','Sanders','2675552018','nicholas.sanders@designexample.com','2017-07-22',9),
+    (NEWID(),'Victoria','Marie','Barnes','2675552019','victoria.barnes@designexample.com','2015-10-01',11),
+    (NEWID(),'Jacob','Thomas','Ross','2675552020','jacob.ross@designexample.com','2023-08-15',3);
+
+INSERT INTO Designer
+    (DesignerID, FirstName, MiddleName, LastName, Phone, Email, HireDate, Experience)
+VALUES
+    (NEWID(),'Test','Wrong','Type','2675559999','wrong.type@example.com','2026-01-01','5');
+
+
+
+/* ================================================================
+   SUPPLIER (20)
+   ================================================================ */
+DECLARE @Suppliers TABLE (SupplierID UNIQUEIDENTIFIER);
+
+INSERT INTO Supplier
+    (SupplierID, SupplierName, Email, Phone, Website, Address, City, State, ZipCode)
+OUTPUT INSERTED.SupplierID INTO @Suppliers
+VALUES
+    (NEWID(),'Keystone Furnishings','sales1@supplierexample.com','2155553001','www.supplier1.example.com','201 Industrial Avenue','Philadelphia','PA','19121'),
+    (NEWID(),'Liberty Lighting','sales2@supplierexample.com','2155553002','www.supplier2.example.com','202 Industrial Avenue','Philadelphia','PA','19122'),
+    (NEWID(),'Heritage Woodworks','sales3@supplierexample.com','2155553003','www.supplier3.example.com','203 Industrial Avenue','Philadelphia','PA','19123'),
+    (NEWID(),'Modern Textile Co.','sales4@supplierexample.com','2155553004','www.supplier4.example.com','204 Industrial Avenue','Philadelphia','PA','19124'),
+    (NEWID(),'Penn Flooring','sales5@supplierexample.com','2155553005','www.supplier5.example.com','205 Industrial Avenue','Philadelphia','PA','19125'),
+    (NEWID(),'Urban Fixtures','sales6@supplierexample.com','2155553006','www.supplier6.example.com','206 Industrial Avenue','Philadelphia','PA','19126'),
+    (NEWID(),'Maple and Stone','sales7@supplierexample.com','2155553007','www.supplier7.example.com','207 Industrial Avenue','Philadelphia','PA','19127'),
+    (NEWID(),'Artisan Decor Supply','sales8@supplierexample.com','2155553008','www.supplier8.example.com','208 Industrial Avenue','Philadelphia','PA','19128'),
+    (NEWID(),'East Coast Seating','sales9@supplierexample.com','2155553009','www.supplier9.example.com','209 Industrial Avenue','Philadelphia','PA','19129'),
+    (NEWID(),'Premier Surfaces','sales10@supplierexample.com','2155553010','www.supplier10.example.com','210 Industrial Avenue','Philadelphia','PA','19130'),
+    (NEWID(),'Classic Hardware','sales11@supplierexample.com','2155553011','www.supplier11.example.com','211 Industrial Avenue','Philadelphia','PA','19131'),
+    (NEWID(),'Riverside Rugs','sales12@supplierexample.com','2155553012','www.supplier12.example.com','212 Industrial Avenue','Philadelphia','PA','19132'),
+    (NEWID(),'Bright Home Supply','sales13@supplierexample.com','2155553013','www.supplier13.example.com','213 Industrial Avenue','Philadelphia','PA','19133'),
+    (NEWID(),'Oak and Iron','sales14@supplierexample.com','2155553014','www.supplier14.example.com','214 Industrial Avenue','Philadelphia','PA','19134'),
+    (NEWID(),'Luxe Window Works','sales15@supplierexample.com','2155553015','www.supplier15.example.com','215 Industrial Avenue','Philadelphia','PA','19135'),
+    (NEWID(),'Design Source PA','sales16@supplierexample.com','2155553016','www.supplier16.example.com','216 Industrial Avenue','Philadelphia','PA','19136'),
+    (NEWID(),'Crafted Cabinetry','sales17@supplierexample.com','2155553017','www.supplier17.example.com','217 Industrial Avenue','Philadelphia','PA','19137'),
+    (NEWID(),'Metro Home Goods','sales18@supplierexample.com','2155553018','www.supplier18.example.com','218 Industrial Avenue','Philadelphia','PA','19138'),
+    (NEWID(),'Elegant Accents','sales19@supplierexample.com','2155553019','www.supplier19.example.com','219 Industrial Avenue','Philadelphia','PA','19139'),
+    (NEWID(),'Foundry Interiors','sales20@supplierexample.com','2155553020','www.supplier20.example.com','220 Industrial Avenue','Philadelphia','PA','19140');
+
+
+/* ================================================================
+   MATERIAL (20)
+   ================================================================ */
+DECLARE @Materials TABLE (MaterialID UNIQUEIDENTIFIER);
+
+INSERT INTO Material
+    (MaterialID, MaterialName, MaterialType, MaterialColor, Description)
+OUTPUT INSERTED.MaterialID INTO @Materials
+VALUES
+    (NEWID(),'Oak Hardwood','Wood','Natural Oak','Durable hardwood for flooring and furniture.'),
+    (NEWID(),'Walnut Veneer','Wood','Dark Brown','Decorative wood veneer for furniture.'),
+    (NEWID(),'Carrara Marble','Stone','White','Classic marble for countertops and surfaces.'),
+    (NEWID(),'Slate Tile','Stone','Charcoal','Natural slate for flooring and accent walls.'),
+    (NEWID(),'Linen','Fabric','Ivory','Natural fabric for curtains and upholstery.'),
+    (NEWID(),'Velvet','Fabric','Emerald','Soft fabric for accent furniture.'),
+    (NEWID(),'Brass','Metal','Antique Gold','Metal finish for hardware and lighting.'),
+    (NEWID(),'Stainless Steel','Metal','Silver','Durable metal for modern interiors.'),
+    (NEWID(),'Porcelain','Ceramic','White','Low-maintenance surface material.'),
+    (NEWID(),'Ceramic Tile','Ceramic','Blue','Decorative tile for walls and floors.'),
+    (NEWID(),'Glass','Glass','Clear','Clear glass for decorative applications.'),
+    (NEWID(),'Tempered Glass','Glass','Smoky Gray','Safety glass for furniture and partitions.'),
+    (NEWID(),'Bamboo','Wood','Honey','Renewable material for interior applications.'),
+    (NEWID(),'Jute','Fiber','Natural','Natural fiber used in rugs and accessories.'),
+    (NEWID(),'Wool','Fiber','Cream','Durable natural fiber for rugs and textiles.'),
+    (NEWID(),'Leather','Fabric','Cognac','Leather material for seating and accents.'),
+    (NEWID(),'Concrete','Composite','Gray','Modern finish for architectural surfaces.'),
+    (NEWID(),'Quartz','Stone','Warm White','Engineered stone for countertops.'),
+    (NEWID(),'Rattan','Fiber','Natural Tan','Natural woven material for furniture.'),
+    (NEWID(),'Recycled Glass','Glass','Green','Decorative recycled glass material.');
+
+
+/* ================================================================
+   DESIGN STYLE (20)
+   ================================================================ */
+DECLARE @Styles TABLE
+(
+    DesignStyleID UNIQUEIDENTIFIER
+);
+
+INSERT INTO DesignStyle
+    (DesignStyleID, StyleName, Description)
+OUTPUT INSERTED.DesignStyleID INTO @Styles
+VALUES
+    (NEWID(),'Modern','Clean lines and contemporary finishes.'),
+    (NEWID(),'Contemporary','Current design trends with balanced forms.'),
+    (NEWID(),'Traditional','Classic furnishings and timeless details.'),
+    (NEWID(),'Industrial','Raw materials and functional design elements.'),
+    (NEWID(),'Minimalist','Simple forms and limited visual clutter.'),
+    (NEWID(),'Scandinavian','Light colors, natural materials, and simple forms.'),
+    (NEWID(),'Mid-Century Modern','Functional furniture with retro-inspired forms.'),
+    (NEWID(),'Bohemian','Layered colors, textures, and collected accents.'),
+    (NEWID(),'Coastal','Relaxed design inspired by coastal environments.'),
+    (NEWID(),'Farmhouse','Comfortable design with natural materials.'),
+    (NEWID(),'Transitional','Blend of traditional and contemporary elements.'),
+    (NEWID(),'Art Deco','Geometric forms and decorative finishes.'),
+    (NEWID(),'Rustic','Natural textures and warm finishes.'),
+    (NEWID(),'Japandi','Combination of Japanese and Scandinavian design.'),
+    (NEWID(),'Eclectic','Mix of complementary styles and furnishings.'),
+    (NEWID(),'French Country','Casual elegance with traditional details.'),
+    (NEWID(),'Mediterranean','Warm colors and natural architectural materials.'),
+    (NEWID(),'Urban Modern','Contemporary design suited to city living.'),
+    (NEWID(),'Classic','Formal proportions and timeless furnishings.'),
+    (NEWID(),'Organic Modern','Modern forms combined with natural textures.');
+
+
+
+
+/* ================================================================
+   LOOKUP_PROJECTSTATUS (20)
+   ================================================================ */
+DECLARE @Statuses TABLE (StatusID UNIQUEIDENTIFIER);
+
+INSERT INTO LookUp_ProjectStatus
+    (StatusID, StatusName, Description)
+OUTPUT INSERTED.StatusID INTO @Statuses
+VALUES
+    (NEWID(),'Planning','Project is being planned.'),
+    (NEWID(),'Consultation','Initial client consultation is underway.'),
+    (NEWID(),'Concept Development','Design concepts are being developed.'),
+    (NEWID(),'Design Development','Detailed design is being prepared.'),
+    (NEWID(),'Client Review','Design is being reviewed by the client.'),
+    (NEWID(),'Approved','Client has approved the design.'),
+    (NEWID(),'Procurement','Items are being sourced and purchased.'),
+    (NEWID(),'Ordering','Orders are being placed with suppliers.'),
+    (NEWID(),'Materials Selected','Materials have been finalized.'),
+    (NEWID(),'Installation Scheduled','Installation date has been scheduled.'),
+    (NEWID(),'Installation In Progress','Installation work is underway.'),
+    (NEWID(),'Punch List','Final corrections are being completed.'),
+    (NEWID(),'Final Inspection','Project is undergoing final inspection.'),
+    (NEWID(),'Completed','Project has been completed.'),
+    (NEWID(),'On Hold','Project is temporarily paused.'),
+    (NEWID(),'Revisions Requested','Client has requested design revisions.'),
+    (NEWID(),'Budget Review','Project budget is being reviewed.'),
+    (NEWID(),'Site Measurement','Site measurements are being collected.'),
+    (NEWID(),'Contract Signed','Project contract has been signed.'),
+    (NEWID(),'Cancelled','Project has been cancelled.');
+
+
+/* ================================================================
+   LOOKUP_ROOMTYPE (20)
+   ================================================================ */
+DECLARE @RoomTypes TABLE (RoomTypeID UNIQUEIDENTIFIER);
+
+INSERT INTO LookUp_RoomType
+    (RoomTypeID, RoomTypeName, Description)
+OUTPUT INSERTED.RoomTypeID INTO @RoomTypes
+VALUES
+    (NEWID(),'Living Room','Main living space.'),
+    (NEWID(),'Dining Room','Room used for dining and entertaining.'),
+    (NEWID(),'Kitchen','Cooking and food preparation space.'),
+    (NEWID(),'Primary Bedroom','Main bedroom in the residence.'),
+    (NEWID(),'Bedroom','Standard residential bedroom.'),
+    (NEWID(),'Bathroom','Residential bathroom space.'),
+    (NEWID(),'Home Office','Dedicated workspace within the home.'),
+    (NEWID(),'Family Room','Informal family gathering space.'),
+    (NEWID(),'Foyer','Main entrance and welcoming area.'),
+    (NEWID(),'Entryway','Secondary entrance area.'),
+    (NEWID(),'Hallway','Interior circulation space.'),
+    (NEWID(),'Laundry Room','Space for laundry appliances and storage.'),
+    (NEWID(),'Mudroom','Entry space for storage and organization.'),
+    (NEWID(),'Basement','Lower-level residential space.'),
+    (NEWID(),'Home Theater','Dedicated entertainment room.'),
+    (NEWID(),'Guest Room','Bedroom intended for guests.'),
+    (NEWID(),'Nursery','Room designed for an infant or young child.'),
+    (NEWID(),'Sunroom','Bright room with extensive windows.'),
+    (NEWID(),'Walk-In Closet','Large storage and dressing space.'),
+    (NEWID(),'Outdoor Living','Designed outdoor residential living area.');
+
+
+/* ================================================================
+   PROJECT (20)
+   ================================================================ */
+DECLARE @Projects TABLE (ProjectID UNIQUEIDENTIFIER);
+
+;WITH C AS
+(
+    SELECT ClientID, ROW_NUMBER() OVER (ORDER BY ClientID) AS rn
+    FROM @Clients
+),
+D AS
+(
+    SELECT DesignerID, ROW_NUMBER() OVER (ORDER BY DesignerID) AS rn
+    FROM @Designers
+),
+S AS
+(
+    SELECT StatusID, ROW_NUMBER() OVER (ORDER BY StatusID) AS rn
+    FROM @Statuses
+),
+DS AS
+(
+    SELECT DesignStyleID, ROW_NUMBER() OVER (ORDER BY DesignStyleID) AS rn
+    FROM @Styles
+)
+INSERT INTO Project
+    (ProjectID, ClientID, DesignerID, StatusID, DesignStyleID,
+     ProjectName, Description, StartDate, EndDate)
+OUTPUT INSERTED.ProjectID INTO @Projects
+SELECT
+    NEWID(), C.ClientID, D.DesignerID, S.StatusID, DS.DesignStyleID,
+    V.ProjectName, V.ProjectDescription, V.StartDate, V.EndDate
+FROM C
+JOIN D ON C.rn = D.rn
+JOIN S ON C.rn = S.rn
+JOIN DS ON C.rn = DS.rn
+JOIN
+(
+    VALUES
+    (1,'Residential Project 1','Living room redesign and furnishing.','2026-01-10','2026-04-10'),
+    (2,'Residential Project 2','Kitchen renovation and finish selection.','2026-02-05','2026-05-05'),
+    (3,'Residential Project 3','Primary bedroom interior design.','2026-03-12','2026-06-12'),
+    (4,'Residential Project 4','Dining room redesign and furniture selection.','2026-04-08','2026-07-08'),
+    (5,'Residential Project 5','Home office planning and furnishing.','2026-05-15','2026-08-15'),
+    (6,'Residential Project 6','Family room renovation.','2026-06-01','2026-09-01'),
+    (7,'Residential Project 7','Bathroom material and fixture selection.','2026-07-10','2026-10-10'),
+    (8,'Residential Project 8','Foyer and entryway redesign.','2026-08-05','2026-11-05'),
+    (9,'Residential Project 9','Guest bedroom furnishing project.','2026-09-12','2026-12-12'),
+    (10,'Residential Project 10','Basement entertainment space design.','2026-10-01','2027-01-15'),
+    (11,'Residential Project 11','Laundry room organization project.','2026-10-15','2027-01-30'),
+    (12,'Residential Project 12','Nursery design and furniture selection.','2026-11-01','2027-02-01'),
+    (13,'Residential Project 13','Sunroom redesign with natural materials.','2026-11-10','2027-02-10'),
+    (14,'Residential Project 14','Walk-in closet storage redesign.','2026-11-20','2027-02-20'),
+    (15,'Residential Project 15','Outdoor living area design.','2026-12-01','2027-03-01'),
+    (16,'Residential Project 16','Whole-room furniture and lighting update.','2026-12-05','2027-03-05'),
+    (17,'Residential Project 17','Modern living room renovation.','2026-12-10','2027-03-10'),
+    (18,'Residential Project 18','Traditional dining room renovation.','2026-12-15','2027-03-15'),
+    (19,'Residential Project 19','Scandinavian bedroom design.','2026-12-20','2027-03-20'),
+    (20,'Residential Project 20','Contemporary home office design.','2026-12-25','2027-03-25')
+) V(rn,ProjectName,ProjectDescription,StartDate,EndDate)
+ON C.rn = V.rn;
+
+
+/* ================================================================
+   ROOM (20)
+   ================================================================ */
+DECLARE @Rooms TABLE (RoomID UNIQUEIDENTIFIER);
+
+;WITH P AS
+(
+    SELECT ProjectID, ROW_NUMBER() OVER (ORDER BY ProjectID) AS rn
+    FROM @Projects
+),
+RT AS
+(
+    SELECT RoomTypeID, ROW_NUMBER() OVER (ORDER BY RoomTypeID) AS rn
+    FROM @RoomTypes
+)
+INSERT INTO Room
+    (RoomID, ProjectID, RoomTypeID, RoomName, SquareFeet, Notes)
+OUTPUT INSERTED.RoomID INTO @Rooms
+SELECT
+    NEWID(), P.ProjectID, RT.RoomTypeID, V.RoomName, V.SquareFeet, V.Notes
+FROM P
+JOIN RT ON P.rn = RT.rn
+JOIN
+(
+    VALUES
+    (1,'Living Room 1',420.00,'Open living area with seating and entertainment space.'),
+    (2,'Dining Room 2',240.00,'Dining area for family meals and entertaining.'),
+    (3,'Kitchen 3',310.00,'Kitchen with cabinetry, counters, and lighting.'),
+    (4,'Primary Bedroom 4',360.00,'Primary bedroom with storage and seating.'),
+    (5,'Bedroom 5',220.00,'Bedroom with standard furniture layout.'),
+    (6,'Bathroom 6',120.00,'Bathroom with new finishes and fixtures.'),
+    (7,'Home Office 7',180.00,'Dedicated home office workspace.'),
+    (8,'Family Room 8',390.00,'Informal family gathering space.'),
+    (9,'Foyer 9',110.00,'Entry area with decorative furnishings.'),
+    (10,'Entryway 10',95.00,'Secondary entrance with storage.'),
+    (11,'Hallway 11',85.00,'Interior hallway with decorative lighting.'),
+    (12,'Laundry Room 12',130.00,'Laundry and utility space.'),
+    (13,'Mudroom 13',145.00,'Organized entry and storage area.'),
+    (14,'Basement 14',650.00,'Lower-level recreation and storage space.'),
+    (15,'Home Theater 15',420.00,'Entertainment room with seating.'),
+    (16,'Guest Room 16',230.00,'Guest bedroom with storage.'),
+    (17,'Nursery 17',200.00,'Nursery with safe storage and furnishings.'),
+    (18,'Sunroom 18',260.00,'Bright room with large windows.'),
+    (19,'Walk-In Closet 19',150.00,'Large clothing and storage area.'),
+    (20,'Outdoor Living 20',500.00,'Designed outdoor seating and entertaining area.')
+) V(rn,RoomName,SquareFeet,Notes)
+ON P.rn = V.rn;
+
+
+/* ================================================================
+   DETAILEDBUDGET (20)
+   ================================================================ */
+DECLARE @Budgets TABLE (BudgetID UNIQUEIDENTIFIER);
+
+;WITH P AS
+(
+    SELECT ProjectID, ROW_NUMBER() OVER (ORDER BY ProjectID) AS rn
+    FROM @Projects
+)
+INSERT INTO DetailedBudget
+    (BudgetID, ProjectID, Category, EstimatedAmount, ActualAmount, Notes)
+OUTPUT INSERTED.BudgetID INTO @Budgets
+SELECT
+    NEWID(), P.ProjectID, V.Caregory, V.EstimatedAmount, V.ActualAmount, V.Notes
+FROM P
+JOIN
+(
+    VALUES
+    (1,'Furniture',5200.00,4950.00,'Furniture allocation.'),
+    (2,'Lighting',2800.00,2650.00,'Lighting allocation.'),
+    (3,'Flooring',6400.00,6200.00,'Flooring allocation.'),
+    (4,'Paint',2200.00,2100.00,'Paint and wall finish allocation.'),
+    (5,'Window Treatments',3100.00,3000.00,'Window treatment allocation.'),
+    (6,'Cabinetry',8500.00,8300.00,'Cabinetry allocation.'),
+    (7,'Countertops',5600.00,5450.00,'Countertop allocation.'),
+    (8,'Decor',1800.00,1700.00,'Decor allocation.'),
+    (9,'Labor',7200.00,7000.00,'Labor allocation.'),
+    (10,'Accessories',1400.00,1325.00,'Accessory allocation.'),
+    (11,'Rugs',1600.00,1500.00,'Rug allocation.'),
+    (12,'Seating',3500.00,3400.00,'Seating allocation.'),
+    (13,'Storage',2900.00,2800.00,'Storage allocation.'),
+    (14,'Hardware',1200.00,1150.00,'Hardware allocation.'),
+    (15,'Artwork',2300.00,2200.00,'Artwork allocation.'),
+    (16,'Textiles',1750.00,1650.00,'Textile allocation.'),
+    (17,'Installation',4800.00,4600.00,'Installation allocation.'),
+    (18,'Consultation',1200.00,1150.00,'Consultation allocation.'),
+    (19,'Materials',3900.00,3800.00,'Material allocation.'),
+    (20,'Contingency',2500.00,0.00,'Contingency allocation reserved for unexpected costs.')
+) V(rn,Caregory,EstimatedAmount,ActualAmount,Notes)
+ON P.rn = V.rn;
+
+
+/* ================================================================
+   INVOICE (20)
+   ================================================================ */
+INSERT INTO Invoice
+    (InvoiceID, ProjectID, Date, Amount, PaymentStatus, DueDate)
+SELECT
+    NEWID(), P.ProjectID, V.InvoiceDate, V.Amount, V.PaymentStatus, V.DueDate
+FROM
+(
+    SELECT ProjectID, ROW_NUMBER() OVER (ORDER BY ProjectID) AS rn
+    FROM Project
+) P
+JOIN
+(
+    VALUES
+    (1,'2026-01-15',2500.00,'Paid','2026-02-15'),
+    (2,'2026-02-10',2675.00,'Paid','2026-03-10'),
+    (3,'2026-03-15',2850.00,'Partially Paid','2026-04-15'),
+    (4,'2026-04-10',3025.00,'Pending','2026-05-10'),
+    (5,'2026-05-15',3200.00,'Paid','2026-06-15'),
+    (6,'2026-06-10',3375.00,'Paid','2026-07-10'),
+    (7,'2026-07-15',3550.00,'Partially Paid','2026-08-15'),
+    (8,'2026-08-10',3725.00,'Pending','2026-09-10'),
+    (9,'2026-09-15',3900.00,'Paid','2026-10-15'),
+    (10,'2026-10-10',4075.00,'Pending','2026-11-10'),
+    (11,'2026-10-20',4250.00,'Paid','2026-11-20'),
+    (12,'2026-11-05',4425.00,'Pending','2026-12-05'),
+    (13,'2026-11-15',4600.00,'Partially Paid','2026-12-15'),
+    (14,'2026-11-20',4775.00,'Pending','2026-12-20'),
+    (15,'2026-12-01',4950.00,'Pending','2027-01-01'),
+    (16,'2026-12-05',5125.00,'Pending','2027-01-05'),
+    (17,'2026-12-10',5300.00,'Pending','2027-01-10'),
+    (18,'2026-12-15',5475.00,'Pending','2027-01-15'),
+    (19,'2026-12-20',5650.00,'Pending','2027-01-20'),
+    (20,'2026-12-25',5825.00,'Pending','2027-01-25')
+) V(rn,InvoiceDate,Amount,PaymentStatus,DueDate)
+ON P.rn = V.rn;
+
+
+INSERT INTO Invoice
+    (InvoiceID, ProjectID, Date, Amount, PaymentStatus, DueDate)
+SELECT TOP 1
+    NEWID(),
+    ProjectID,
+    '2026-11-30',
+    1500.00,
+    'Pending',
+    '2026-12-31'
+FROM Project;
+
+
+/* ================================================================
+   PROJECTTASK (20)
+   ================================================================ */
+INSERT INTO ProjectTask
+    (TaskID, ProjectID, TaskName, TaskDescription, DueDate, TaskStatus)
+SELECT
+    NEWID(), P.ProjectID, V.TaskName, V.TaskDescription, V.DueDate, V.TaskStatus
+FROM
+(
+    SELECT ProjectID, ROW_NUMBER() OVER (ORDER BY ProjectID) AS rn
+    FROM @Projects
+) P
+JOIN
+(
+    VALUES
+    (1,'Initial Consultation','Meet with client to discuss goals and requirements.','2026-01-20','Completed'),
+    (2,'Site Measurement','Measure the project space and record dimensions.','2026-02-15','Completed'),
+    (3,'Client Requirements','Document client preferences and functional requirements.','2026-03-20','Completed'),
+    (4,'Concept Board','Prepare initial colors, materials, and design concepts.','2026-04-15','In Progress'),
+    (5,'Space Planning','Develop room layouts and furniture placement.','2026-05-20','Planned'),
+    (6,'Furniture Selection','Select furniture appropriate for the approved design.','2026-06-15','Planned'),
+    (7,'Lighting Selection','Select fixtures and lighting locations.','2026-07-20','Planned'),
+    (8,'Material Selection','Finalize flooring, surfaces, and finish materials.','2026-08-15','Planned'),
+    (9,'Color Selection','Finalize wall and accent colors.','2026-09-20','Planned'),
+    (10,'Design Presentation','Present the completed design concept to the client.','2026-10-15','Review'),
+    (11,'Client Approval','Obtain client approval for the proposed design.','2026-10-25','Pending'),
+    (12,'Vendor Coordination','Coordinate product availability with suppliers.','2026-11-05','Pending'),
+    (13,'Purchase Orders','Place orders for approved furnishings and materials.','2026-11-15','Pending'),
+    (14,'Delivery Coordination','Coordinate deliveries with suppliers and client.','2026-11-25','Pending'),
+    (15,'Installation Preparation','Prepare the site for installation.','2026-12-05','Planned'),
+    (16,'Furniture Installation','Install furniture and major design elements.','2027-01-10','Planned'),
+    (17,'Accessory Placement','Place artwork, accessories, and decorative items.','2027-01-20','Planned'),
+    (18,'Quality Inspection','Inspect completed work for quality and accuracy.','2027-02-01','Planned'),
+    (19,'Punch List','Complete final corrections requested by the client.','2027-02-15','Pending'),
+    (20,'Project Handover','Complete final walkthrough and project handover.','2027-03-01','Pending')
+) V(rn,TaskName,TaskDescription,DueDate,TaskStatus)
+ON P.rn = V.rn;
+
+
+/* ================================================================
+   SUPPLYDELIVERY (20)
+   ================================================================ */
+INSERT INTO SupplyDelivery
+    (DeliveryID, SupplierID, ProjectID, EstimatedDistance,
+     EstimatedDiliveryDays, DeliveryStatus, TrackingNumber)
+SELECT
+    NEWID(), S.SupplierID, P.ProjectID, V.EstimatedDistance,
+    V.EstimatedDiliveryDays, V.DeliveryStatus, V.TrackingNumber
+FROM
+(
+    SELECT SupplierID, ROW_NUMBER() OVER (ORDER BY SupplierID) AS rn
+    FROM @Suppliers
+) S
+JOIN
+(
+    SELECT ProjectID, ROW_NUMBER() OVER (ORDER BY ProjectID) AS rn
+    FROM @Projects
+) P ON S.rn = P.rn
+JOIN
+(
+    VALUES
+    (1,12.50,3,'Delivered','TRK-2026-0001'),
+    (2,18.75,4,'Delivered','TRK-2026-0002'),
+    (3,25.00,5,'In Transit','TRK-2026-0003'),
+    (4,31.25,6,'Scheduled','TRK-2026-0004'),
+    (5,14.50,3,'Delivered','TRK-2026-0005'),
+    (6,22.75,4,'Delivered','TRK-2026-0006'),
+    (7,35.00,7,'In Transit','TRK-2026-0007'),
+    (8,17.25,3,'Scheduled','TRK-2026-0008'),
+    (9,28.50,5,'Delivered','TRK-2026-0009'),
+    (10,40.00,7,'Scheduled','TRK-2026-0010'),
+    (11,16.75,3,'Delivered','TRK-2026-0011'),
+    (12,24.50,4,'In Transit','TRK-2026-0012'),
+    (13,33.25,6,'Scheduled','TRK-2026-0013'),
+    (14,19.00,4,'Delivered','TRK-2026-0014'),
+    (15,27.75,5,'Scheduled','TRK-2026-0015'),
+    (16,42.50,7,'In Transit','TRK-2026-0016'),
+    (17,21.25,4,'Delivered','TRK-2026-0017'),
+    (18,30.50,5,'Scheduled','TRK-2026-0018'),
+    (19,38.75,6,'In Transit','TRK-2026-0019'),
+    (20,15.00,3,'Delivered','TRK-2026-0020')
+) V(rn,EstimatedDistance,EstimatedDiliveryDays,DeliveryStatus,TrackingNumber)
+ON S.rn = V.rn;
+
+
+/* ================================================================
+   DECORITEM (20)
+   ================================================================ */
+DECLARE @DecorItems TABLE (DecorItemID UNIQUEIDENTIFIER);
+
+INSERT INTO DecorItem
+    (DecorItemID, SupplierID, DecorItemName, Category, Description, Color, Cost)
+OUTPUT INSERTED.DecorItemID INTO @DecorItems
+SELECT
+    NEWID(), S.SupplierID, V.DecorItemName, V.Category,
+    V.Description, V.Color, V.Cost
+FROM
+(
+    SELECT SupplierID, ROW_NUMBER() OVER (ORDER BY SupplierID) AS rn
+    FROM @Suppliers
+) S
+JOIN
+(
+    VALUES
+    (1,'Sofa','Furniture','Three-seat upholstered sofa','Ivory',899.99),
+    (2,'Dining Table','Furniture','Solid wood dining table','Walnut',749.50),
+    (3,'Pendant Light','Lighting','Modern pendant fixture','Brass',189.99),
+    (4,'Area Rug','Rugs','Handwoven area rug','Beige',425.00),
+    (5,'Accent Chair','Furniture','Upholstered accent chair','Green',379.99),
+    (6,'Coffee Table','Furniture','Round wood coffee table','Oak',299.95),
+    (7,'Floor Lamp','Lighting','Adjustable floor lamp','Black',159.99),
+    (8,'Curtain Panel','Window Treatment','Linen curtain panel','White',89.50),
+    (9,'Wall Mirror','Decor','Decorative wall mirror','Gold',219.99),
+    (10,'Bookshelf','Storage','Open wood bookshelf','Natural',329.00),
+    (11,'Table Lamp','Lighting','Ceramic table lamp','Blue',74.99),
+    (12,'Console Table','Furniture','Entryway console table','Walnut',459.99),
+    (13,'Throw Pillow','Textiles','Decorative throw pillow','Terracotta',39.95),
+    (14,'Ottoman','Furniture','Storage ottoman','Gray',149.99),
+    (15,'Artwork','Artwork','Framed abstract artwork','Multicolor',275.00),
+    (16,'Bar Stool','Seating','Counter-height bar stool','Black',129.99),
+    (17,'Nightstand','Furniture','Two-drawer nightstand','Oak',199.99),
+    (18,'Pendant Set','Lighting','Pair of glass pendants','Clear',239.50),
+    (19,'Planter','Decor','Indoor decorative planter','White',64.99),
+    (20,'Entry Bench','Seating','Upholstered entry bench','Natural',289.99)
+) V(rn,DecorItemName,Category,Description,Color,Cost)
+ON S.rn = V.rn;
+
+
+/* ================================================================
+   JOIN_PROJECTDECORITEM (20)
+   ================================================================ */
+INSERT INTO Join_ProjectDecorItem
+    (ProjectID, DecorItemID, Quantity)
+SELECT P.ProjectID, D.DecorItemID, V.Quantity
+FROM
+(
+    SELECT ProjectID, ROW_NUMBER() OVER (ORDER BY ProjectID) AS rn
+    FROM @Projects
+) P
+JOIN
+(
+    SELECT DecorItemID, ROW_NUMBER() OVER (ORDER BY DecorItemID) AS rn
+    FROM @DecorItems
+) D ON P.rn = D.rn
+JOIN
+(
+    VALUES
+    (1,2),(2,3),(3,1),(4,4),(5,2),(6,3),(7,1),(8,2),(9,4),(10,1),
+    (11,2),(12,3),(13,1),(14,2),(15,4),(16,1),(17,2),(18,3),(19,1),(20,2)
+) V(rn,Quantity) ON P.rn = V.rn;
+
+
+/* ================================================================
+   JOIN_ROOMDECORITEM (20)
+   ================================================================ */
+INSERT INTO Join_RoomDecorItem
+    (RoomID, DecorItemID, Quantity)
+SELECT R.RoomID, D.DecorItemID, V.Quantity
+FROM
+(
+    SELECT RoomID, ROW_NUMBER() OVER (ORDER BY RoomID) AS rn
+    FROM @Rooms
+) R
+JOIN
+(
+    SELECT DecorItemID, ROW_NUMBER() OVER (ORDER BY DecorItemID) AS rn
+    FROM @DecorItems
+) D ON R.rn = D.rn
+JOIN
+(
+    VALUES
+    (1,1),(2,2),(3,3),(4,1),(5,2),(6,1),(7,2),(8,3),(9,1),(10,2),
+    (11,1),(12,2),(13,3),(14,1),(15,2),(16,1),(17,2),(18,3),(19,1),(20,2)
+) V(rn,Quantity) ON R.rn = V.rn;
+
+
+/* ================================================================
+   JOIN_MATERIALDECORITEM (20)
+   ================================================================ */
+INSERT INTO Join_MaterialDecorItem
+    (MaterialID, DecorItemID, MaterialPercentage)
+SELECT M.MaterialID, D.DecorItemID, V.MaterialPercentage
+FROM
+(
+    SELECT MaterialID, ROW_NUMBER() OVER (ORDER BY MaterialID) AS rn
+    FROM @Materials
+) M
+JOIN
+(
+    SELECT DecorItemID, ROW_NUMBER() OVER (ORDER BY DecorItemID) AS rn
+    FROM @DecorItems
+) D ON M.rn = D.rn
+JOIN
+(
+    VALUES
+    (1,100.00),(2,100.00),(3,100.00),(4,100.00),(5,100.00),
+    (6,100.00),(7,100.00),(8,100.00),(9,100.00),(10,100.00),
+    (11,100.00),(12,100.00),(13,100.00),(14,100.00),(15,100.00),
+    (16,100.00),(17,100.00),(18,100.00),(19,100.00),(20,100.00)
+) V(rn,MaterialPercentage) ON M.rn = V.rn;
+
+/* ================================================================
+   FINAL VALIDATION QUERIES
+   ================================================================ */
+SELECT 'Client' AS TableName, COUNT(*) AS RecordCount FROM Client
+UNION ALL SELECT 'Designer', COUNT(*) FROM Designer
+UNION ALL SELECT 'Supplier', COUNT(*) FROM Supplier
+UNION ALL SELECT 'Material', COUNT(*) FROM Material
+UNION ALL SELECT 'DesignStyle', COUNT(*) FROM DesignStyle
+UNION ALL SELECT 'LookUp_ProjectStatus', COUNT(*) FROM LookUp_ProjectStatus
+UNION ALL SELECT 'LookUp_RoomType', COUNT(*) FROM LookUp_RoomType
+UNION ALL SELECT 'Project', COUNT(*) FROM Project
+UNION ALL SELECT 'Room', COUNT(*) FROM Room
+UNION ALL SELECT 'DetailedBudget', COUNT(*) FROM DetailedBudget
+UNION ALL SELECT 'Invoice', COUNT(*) FROM Invoice
+UNION ALL SELECT 'ProjectTask', COUNT(*) FROM ProjectTask
+UNION ALL SELECT 'SupplyDelivery', COUNT(*) FROM SupplyDelivery
+UNION ALL SELECT 'DecorItem', COUNT(*) FROM DecorItem
+UNION ALL SELECT 'Join_ProjectDecorItem', COUNT(*) FROM Join_ProjectDecorItem
+UNION ALL SELECT 'Join_RoomDecorItem', COUNT(*) FROM Join_RoomDecorItem
+UNION ALL SELECT 'Join_MaterialDecorItem', COUNT(*) FROM Join_MaterialDecorItem;
+
+/* ================================================================
+   END OF FINAL TASK 2 INSERT STATEMENTS
+   ================================================================ */
+
+
+/* AI-GENERATED INSERT ATTEMPT */
+GO
+INSERT INTO DecorItem
+    (DecorItemID, SupplierID, DecorItemName, Category, Description, Color, Cost)
+SELECT TOP 1
+    NEWID(),
+    SupplierID,
+    'Corrected Decor Item',
+    'Furniture',
+    'Corrected decor item after removing the incorrect column.',
+    'Blue',
+    99.99
+FROM Supplier;
