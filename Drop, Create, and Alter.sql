@@ -160,7 +160,7 @@ create table Designer
     Phone varchar(20) not null,
     Email varchar(100) not null,
     HireDate  date not null,
-    Experionce int not null,
+    Experience int not null,
 	constraint PK_DESIGNER primary key (DesignerID)
 )
 go
@@ -242,7 +242,7 @@ create table DetailedBudget
 (
 	BudgetID uniqueidentifier not null,
 	ProjectID uniqueidentifier not null,
-	Caregory varchar(50) not null,
+	Category varchar(50) not null,
 	EstimatedAmount decimal(10,2) not null,
 	ActualAmount decimal(10,2) not null,
 	Notes varchar(255) null,
