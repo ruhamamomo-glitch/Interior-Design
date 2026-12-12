@@ -1,0 +1,62 @@
+/* ============================================================ */
+/* Interior Design Management Database */
+/* Task 2: Stored Procedure Testing */
+/* Database: JCF_Student9_DB */
+/* ============================================================ */
+
+USE JCF_Student9_DB;
+GO
+
+
+/* ============================================================ */
+/* Test Stored Procedure 1: Client Project Overview */
+/* ============================================================ */
+
+EXEC usp_ClientProjectOverview
+    @Email = 'henry.gray@example.com';
+GO
+
+
+/* ============================================================ */
+/* Test Stored Procedure 2: Project Schedule */
+/* ============================================================ */
+
+EXEC usp_ProjectSchedule
+    @ProjectID = 'A84C1B23-0104-4C83-91DD-04C3FFD17526';
+GO
+
+
+/* ============================================================ */
+/* Test Stored Procedure 3: Material Delivery Tracking */
+/* ============================================================ */
+
+EXEC usp_MaterialDeliveryTracking
+    @ProjectID = 'A84C1B23-0104-4C83-91DD-04C3FFD17526';
+GO
+
+
+/* ============================================================ */
+/* Test Stored Procedure 4: Project Budget Summary */
+/* ============================================================ */
+
+EXEC usp_ProjectBudgetSummary
+    @ProjectID = 'A84C1B23-0104-4C83-91DD-04C3FFD17526';
+GO
+
+
+/* ============================================================ */
+/* Test Stored Procedure 5: Update Client Information */
+/* ============================================================ */
+
+EXEC usp_UpdateClientInformation
+    @ClientID = '0F61769B-A151-4E17-802E-15831EF69B5A',
+    @FirstName = 'Henry',
+    @MiddleName = 'Paul',
+    @LastName = 'Gray',
+    @Phone = '2155551021',
+    @Email = 'henry.gray@example.com',
+    @Address = '',
+    @City = '',
+    @State = '',
+    @ZipCode = '';
+GO
