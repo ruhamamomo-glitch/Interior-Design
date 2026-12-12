@@ -7,6 +7,28 @@
 USE JCF_Student9_DB;
 GO
 
+/* ============================================================ */
+/* Find Test Values */
+/* ============================================================ */
+
+/* Find an existing client email */
+SELECT
+    ClientID,
+    FirstName,
+    MiddleName,
+    LastName,
+    Email
+FROM Client;
+GO
+
+
+/* Find an existing ProjectID */
+SELECT
+    ProjectID,
+    ProjectName
+FROM Project;
+GO
+
 
 /* ============================================================ */
 /* Test Stored Procedure 1: Client Project Overview */
