@@ -1,0 +1,185 @@
+/* ============================================================ */
+/* Stored Procedure 1: Client Project Overview */
+/* ============================================================ */
+
+IF EXISTS (
+    SELECT 1
+    FROM sys.procedures
+    WHERE name = 'usp_ClientProjectOverview'
+)
+DROP PROCEDURE usp_ClientProjectOverview;
+GO
+
+CREATE PROCEDURE usp_ClientProjectOverview
+    @Email varchar(100)
+AS
+BEGIN
+
+    SELECT
+        c.FirstName AS ClientFirstName,
+        c.MiddleName AS ClientMiddleName,
+        c.LastName AS ClientLastName,
+        c.Email,
+        p.ProjectName,
+        d.FirstName AS DesignerFirstName,
+        d.MiddleName AS DesignerMiddleName,
+        d.LastName AS DesignerLastName,
+        ds.StyleName,
+        ps.StatusName,
+        p.StartDate,
+        p.EndDate
+    FROM Client c
+    INNER JOIN Project p
+        ON c.ClientID = p.ClientID
+    INNER JOIN Designer d
+        ON p.DesignerID = d.DesignerID
+    INNER JOIN DesignStyle ds
+        ON p.DesignStyleID = ds.DesignStyleID
+    INNER JOIN LookUp_ProjectStatus ps
+        ON p.StatusID = ps.StatusID
+    WHERE c.Email = @Email
+    ORDER BY p.StartDate;
+
+END;
+GO
+
+/* ============================================================ */
+/* Stored Procedure 2: Project Schedule */
+/* ============================================================ */
+
+IF EXISTS (
+    SELECT 1
+    FROM sys.procedures
+    WHERE name = 'usp_ProjectSchedule'
+)
+DROP PROCEDURE usp_ProjectSchedule;
+GO
+
+CREATE PROCEDURE usp_ProjectSchedule
+    @ProjectID uniqueidentifier
+AS
+BEGIN
+
+    SELECT
+        p.ProjectName,
+        pt.TaskName,
+        pt.TaskDescription,
+        pt.DueDate,
+        pt.TaskStatus
+    FROM Project p
+    INNER JOIN ProjectTask pt
+        ON p.ProjectID = pt.ProjectID
+    WHERE p.ProjectID = @ProjectID
+    ORDER BY pt.DueDate;
+
+END;
+GO
+
+/* ============================================================ */
+/* Stored Procedure 3: Material Delivery Tracking */
+/* ============================================================ */
+
+IF EXISTS (
+    SELECT 1
+    FROM sys.procedures
+    WHERE name = 'usp_MaterialDeliveryTracking'
+)
+DROP PROCEDURE usp_MaterialDeliveryTracking;
+GO
+
+CREATE PROCEDURE usp_MaterialDeliveryTracking
+    @ProjectID uniqueidentifier
+AS
+BEGIN
+
+    SELECT
+        p.ProjectName,
+        s.SupplierName,
+        sd.DeliveryStatus,
+        sd.TrackingNumber,
+        sd.EstimatedDistance,
+        sd.EstimatedDiliveryDays
+    FROM SupplyDelivery sd
+    INNER JOIN Project p
+        ON sd.ProjectID = p.ProjectID
+    INNER JOIN Supplier s
+        ON sd.SupplierID = s.SupplierID
+    WHERE p.ProjectID = @ProjectID
+    ORDER BY sd.DeliveryStatus;
+
+END;
+GO
+
+/* ============================================================ */
+/* Stored Procedure 4: Project Budget Summary */
+/* ============================================================ */
+
+IF EXISTS (
+    SELECT 1
+    FROM sys.procedures
+    WHERE name = 'usp_ProjectBudgetSummary'
+)
+DROP PROCEDURE usp_ProjectBudgetSummary;
+GO
+
+CREATE PROCEDURE usp_ProjectBudgetSummary
+    @ProjectID uniqueidentifier
+AS
+BEGIN
+
+    SELECT
+        p.ProjectName,
+        db.Category,
+        db.EstimatedAmount,
+        db.ActualAmount,
+        db.Notes
+    FROM DetailedBudget db
+    INNER JOIN Project p
+        ON db.ProjectID = p.ProjectID
+    WHERE p.ProjectID = @ProjectID
+    ORDER BY db.Category;
+
+END;
+GO
+
+/* ============================================================ */
+/* Stored Procedure 5: Update Client Information */
+/* ============================================================ */
+
+IF EXISTS (
+    SELECT 1
+    FROM sys.procedures
+    WHERE name = 'usp_UpdateClientInformation'
+)
+DROP PROCEDURE usp_UpdateClientInformation;
+GO
+
+CREATE PROCEDURE usp_UpdateClientInformation
+    @ClientID uniqueidentifier,
+    @FirstName varchar(50),
+    @MiddleName varchar(50),
+    @LastName varchar(50),
+    @Phone varchar(10),
+    @Email varchar(100),
+    @Address varchar(120),
+    @City varchar(20),
+    @State char(2),
+    @ZipCode varchar(10)
+AS
+BEGIN
+
+    UPDATE Client
+    SET
+        FirstName = @FirstName,
+        MiddleName = @MiddleName,
+        LastName = @LastName,
+        Phone = @Phone,
+        Email = @Email,
+        Address = @Address,
+        City = @City,
+        State = @State,
+        ZipCode = @ZipCode
+    WHERE ClientID = @ClientID;
+
+END;
+GO
